@@ -1,0 +1,5 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Student Directory{% endblock %}</title><link rel="stylesheet" href="{% static 'students/style.css' %}"></head>
+<body><header><nav><a class="brand" href="{% url 'student_list' %}">Student Directory</a>{% if user.is_authenticated %}<div class="nav-actions"><a href="{% url 'admin:index' %}">Admin</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="secondary" type="submit">Sign out</button></form></div>{% endif %}</nav></header>
+<main>{% for message in messages %}<div class="notice" role="status">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main></body></html>
